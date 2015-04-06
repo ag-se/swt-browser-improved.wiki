@@ -46,3 +46,4 @@ A browser function makes Java code callable from Javascript. Each browser has a 
 
 ![](http://s10.postimg.org/9i1u92w95/browser_functions_interface.png)
 
+As a last step, a factory method for the creation has to be written, this method has to supply all three implementation classes to the InternalBrowserWrapper. The current implementation have this method in the `SWTBrowser`, `JavaFxBrowser`, and `JxBrowser`, which decorate the `Browser` class. At the moment these decorations are minimal so that nearly all calls are simply delegated to the `Browser`.
