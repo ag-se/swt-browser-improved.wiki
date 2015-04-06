@@ -23,12 +23,14 @@ Currently, there are three extensions `IJQueryBrowser` and `IBootstrapBrowser` i
 The extension mechanism probably requires some re-work (see [Issue 2](https://github.com/ag-se/swt-browser-improved/issues/2))
 
 ## Internal class structure
+![](http://s11.postimg.org/q0kt2gqs3/browser_internal_structure.png)
+The `Browser` implements the public API. The actual implementation is partitioned into the `Browser` and `InternalBrowserWrapper`. The idea behind this is that the `InternalBrowserWrapper` just adds the minimally required functionality to the wrapped browser, basically delayed method execution, while the `Browser` calls the methods of the `InternalBrowserWrapper` to provide a rich interface with a choice between different parameters.
+
+![](http://s22.postimg.org/c6vy5z241/swt_browser_structure.png)
+
 ![](http://s23.postimg.org/b8f7vommz/uiexecutor_interface.png)
 
 ![](http://s10.postimg.org/d643sh6fd/wrappedbrowser_interface.png)
 
 ![](http://s10.postimg.org/9i1u92w95/browser_functions_interface.png)
 
-![](http://s11.postimg.org/q0kt2gqs3/browser_internal_structure.png)
-
-![](http://s22.postimg.org/c6vy5z241/swt_browser_structure.png)
