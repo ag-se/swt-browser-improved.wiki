@@ -9,7 +9,7 @@ Currently the SWT is not included in the JAR file by choice to let the user choo
 
 ## Public API
 
-![](http://s23.postimg.org/umirg2v87/browser_interfaces.jpg)
+![](http://s23.postimg.org/hid73e36j/browser_interfaces.png)
 
 
 
