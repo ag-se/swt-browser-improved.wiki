@@ -22,3 +22,13 @@ Currently, there are three extensions `IJQueryBrowser` and `IBootstrapBrowser` i
 
 The extension mechanism probably requires some re-work (see [Issue 2](https://github.com/ag-se/swt-browser-improved/issues/2))
 
+## Internal class structure
+![](http://s23.postimg.org/b8f7vommz/uiexecutor_interface.png)
+
+![](http://s10.postimg.org/d643sh6fd/wrappedbrowser_interface.png)
+
+![](http://s10.postimg.org/9i1u92w95/browser_functions_interface.png)
+
+![](http://s11.postimg.org/q0kt2gqs3/browser_internal_structure.png)
+
+![](http://s22.postimg.org/c6vy5z241/swt_browser_structure.png)
