@@ -8,8 +8,17 @@ Currently the SWT is not included in the JAR file by choice to let the user choo
 # Developing on the code
 
 ## Public API
+The main public interface is `IBrowser`, which has a few extensions. This interface encapsulates roughly the following functionality in different variants:
+* Loading a URL.
+* Checking the loading state or waiting for a specific Javascript condition to be true.
+* Injecting and executing of Javascript and CSS code; the difference is that injected code persists and may be called from the website itself.
+* Some utility methods for querying and setting parts of the HTML's DOM.
+*  Methods concerning the display and management of the wrapped browser, like `setSize()`, `runOnDisposal(Runnable)`, or `setFocus()`.
 
 ![](http://s23.postimg.org/hid73e36j/browser_interfaces.png)
 
+Currently, there are three extensions `IJQueryBrowser` and `IBootstrapBrowser` inject the JQuery and the Bootstrap library into the website, respectively. They also provide additional methods to the browser interface, which have not been tested in detail yet.
+`IEventCatchBrowser` supports the registration of listeners for events in the website, such as the hovering of links. Currently, this functionality is separated from the interface hierachy as those methods were not needed and made some trouble. However, there is no major problem and it could included again if needed.
 
+The extension mechanism probably requires some re-work (see [Issue 2](https://github.com/ag-se/swt-browser-improved/issues/2))
 
