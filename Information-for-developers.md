@@ -24,13 +24,25 @@ The extension mechanism probably requires some re-work (see [Issue 2](https://gi
 
 ## Internal class structure
 ![](http://s11.postimg.org/q0kt2gqs3/browser_internal_structure.png)
-The `Browser` implements the public API. The actual implementation is partitioned into the `Browser` and `InternalBrowserWrapper`. The idea behind this is that the `InternalBrowserWrapper` just adds the minimally required functionality to the wrapped browser, basically delayed method execution, while the `Browser` calls the methods of the `InternalBrowserWrapper` to provide a rich interface with a choice between different parameters.
+The `Browser` implements the public API. The actual implementation is partitioned into the `Browser` and `InternalBrowserWrapper`. The idea behind this is that the `InternalBrowserWrapper` just adds the minimally required functionality to the wrapped browser, basically delayed method execution, while the `Browser` calls the methods of the `InternalBrowserWrapper` to provide a rich interface with a choice between different parameters. The actual (wrapped) browser is hidden behind the `IWrappedBrowser` interface so that the used one can be switched.
 
+As a switch of the browser is likely, all SWT related functionality has been extracted to form a parallel calls hierachy.
 ![](http://s22.postimg.org/c6vy5z241/swt_browser_structure.png)
+This hierarchy is complicated because the `SWTBrowser` is an SWT `Composite` and thus multiple inheritance is emulated. The `SWTBrowser` does not have to be an `Composite` so that this structured can be simplified later on.
+
+## Using a different browser
+
+As all toolkit-specific stuff has been separated there are only three interfaces to be implemented.
+There are already experimental implementation for the JavaFX browser and the JxBrowser in two branches (`javafx` and `jxbrowser`). These existing implementations should give a pretty good idea how they should be completed. As JavaFX requires to be compiled with Java 8 and JxBrowser demands a `licence.jar` it may require small manual steps to get the branches running. Download the necessary files for the JxBrowser from its [homepage](http://www.teamdev.com/jxbrowser).
+
+`IWrappedBrowser` abstracts the browser itself. As is oriented on the SWT browser interface it is somewhat tricky to implement it for the JavaFX browser, but it can be adapated. The JxBrowser has a similar interface as the SWT browser.
+![](http://s10.postimg.org/d643sh6fd/wrappedbrowser_interface.png)
+
+Each Browser originates from a different GUI toolkit (SWT, Swing, and JavaFX) and each toolkit uses a different UI thread (EDT). As a result, the `UIExecutor` interface as to be implemented accordingly.
 
 ![](http://s23.postimg.org/b8f7vommz/uiexecutor_interface.png)
 
-![](http://s10.postimg.org/d643sh6fd/wrappedbrowser_interface.png)
+A browser function makes Java code callable from Javascript. Each browser has a different implementation of those browser functions, but the only method that has to be wrapped is `dispose()`.
 
 ![](http://s10.postimg.org/9i1u92w95/browser_functions_interface.png)
 
