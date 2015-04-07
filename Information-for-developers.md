@@ -2,8 +2,8 @@
 
 Although this is a maven project, the only supported way to build a release is by using IntelliJ IDEA as the pom.xml does not provide a packaging goal yet. All relevant IntelliJ configuration files are shared in the git repository including two artifact defintions, one for the binary and one for the sources.
 
-But even without pre-defined configurations building the code is pretty straightforward as all required libraries are shared in git. One just has to declare source, resource, and lib folder (standard maven paths).
-Currently the SWT is not included in the JAR file by choice to let the user choose the used version.
+But even without pre-defined configurations (e.g. in Eclipse) building the code is pretty straightforward as all required libraries are shared in git. One just has to declare source, resource, and lib folder (standard maven paths).
+Currently the SWT binary is not included in the JAR file by choice to let the user choose the used version.
 
 # Developing on the code
 
