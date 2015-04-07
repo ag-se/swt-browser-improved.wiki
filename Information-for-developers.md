@@ -26,7 +26,7 @@ The extension mechanism itself probably requires some re-work (see [Issue 2](htt
 ![](http://s11.postimg.org/q0kt2gqs3/browser_internal_structure.png)
 The `Browser` implements the public API. The actual implementation is partitioned into the `Browser` and `InternalBrowserWrapper`. The idea behind this is that the `InternalBrowserWrapper` just adds the minimally required functionality to the wrapped browser, basically delayed method execution, while the `Browser` calls the methods of the `InternalBrowserWrapper` to provide a rich interface with a choice between different parameters. The actual (wrapped) browser is hidden behind the `IWrappedBrowser` interface so that the used one can be switched.
 
-As a switch of the browser is likely, all SWT related functionality has been extracted to form a parallel calls hierachy.
+As a switch of the browser is likely, all SWT related functionality has been extracted to form a parallel class hierachy.
 ![](http://s22.postimg.org/c6vy5z241/swt_browser_structure.png)
 This hierarchy is complicated because the `SWTBrowser` is an SWT `Composite` and thus multiple inheritance is emulated. The `SWTBrowser` does not have to be an `Composite` so that this structured can be simplified later on.
 
