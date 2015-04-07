@@ -11,7 +11,7 @@ Currently the SWT binary is not included in the JAR file by choice to let the us
 The main public interface is `IBrowser`, which has a few extensions. This interface encapsulates roughly the following functionality in different variants:
 * Loading a URL.
 * Checking the loading state or waiting for a specific Javascript condition to be true.
-* Injecting and executing of Javascript and CSS code; the difference is that injected code persists and may be called from the website itself.
+* Injecting and executing Javascript and CSS code; the difference is that injected code persists and may be called from the website itself.
 * Some utility methods for querying and setting parts of the HTML's DOM.
 *  Methods concerning the display and management of the wrapped browser, like `setSize()`, `runOnDisposal(Runnable)`, or `setFocus()`.
 
